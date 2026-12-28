@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>電子雞大師（公開版）｜霓虹機攻略</title>
+    <meta name="description" content="塔麻歌子樂園機・霓虹機專用攻略：開機、按鍵、實驗室、孵化時間軸、每日照顧、作息表、三顆星球成長路線與星系等級解鎖。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3f0ff;
+        --bg2: #e6defc;
+        --surface: #ffffff;
+        --surface2: #efeaff;
+        --ink: #221a4e;
+        --dim: #5d5490;
+        --border: #221a4e;
+        --accent: #6c3ce9;
+        --accent-ink: #ffffff;
+        --coral: #e63e6d;
+        --sun: #e8930c;
+        --lake: #0e7d99;
+        --mint: #1d9e75;
+        --hero-a: #2b1a63;
+        --hero-b: #6c3ce9;
+        --hero-c: #e63e6d;
+        --hero-ink: #f5f2ff;
+        --shadow: 0 3px 0 var(--border);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e0a26;
+          --bg2: #171038;
+          --surface: #1d1650;
+          --surface2: #271d66;
+          --ink: #efeaff;
+          --dim: #b3a8e8;
+          --border: #0a0620;
+          --accent: #9d7bff;
+          --accent-ink: #170f3d;
+          --coral: #ff7ba3;
+          --sun: #ffb340;
+          --lake: #4fd2f2;
+          --mint: #4fe0b0;
+          --hero-a: #150c3d;
+          --hero-b: #3d1f96;
+          --hero-c: #a12654;
+          --hero-ink: #f5f2ff;
+          --shadow: 0 3px 0 rgba(0,0,0,.55);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", system-ui, sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+        background-attachment: fixed;
+        color: var(--ink);
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+      h1, h2, h3, .disp { font-family: "Baloo 2", "Noto Sans TC", system-ui, sans-serif; }
+      h2 { font-size: 1.45rem; font-weight: 800; margin: 0; letter-spacing: .01em; }
+      h3 { font-size: 1.08rem; font-weight: 800; margin: 18px 0 6px; }
+      p { margin: 6px 0; }
+      .dim { color: var(--dim); }
+      .small { font-size: .88rem; }
+      b, strong { font-weight: 900; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        margin: 14px 0 0; border: 2.5px solid var(--border); border-radius: 28px;
+        background: radial-gradient(120% 160% at 85% -20%, var(--hero-c) 0%, transparent 55%),
+                    radial-gradient(120% 160% at 10% 120%, var(--hero-b) 0%, transparent 60%),
+                    linear-gradient(135deg, var(--hero-a), var(--hero-b));
+        color: var(--hero-ink);
+        padding: 26px 22px 24px;
+        box-shadow: var(--shadow);
+      }
+      .hero .stars { position: absolute; inset: 0; pointer-events: none; opacity: .8; }
+      .hero-inner { position: relative; display: flex; gap: 18px; align-items: center; }
+      .hero img.egg {
+        width: 104px; height: 104px; flex: none;
+        image-rendering: pixelated;
+        background: rgba(255,255,255,.92);
+        border: 2.5px solid var(--border); border-radius: 22px; padding: 8px;
+      }
+      .hero .machine { font-size: .82rem; font-weight: 900; letter-spacing: .14em; opacity: .85; }
+      .hero h1 { font-size: 2rem; line-height: 1.15; margin: 2px 0 6px; font-weight: 800; }
+      .hero p { margin: 0; font-size: .98rem; opacity: .95; }
+      .hero .chips { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .hero .chips span {
+        border: 2px solid rgba(255,255,255,.65); border-radius: 999px;
+        padding: 4px 12px; font-size: .85rem; font-weight: 700;
+        background: rgba(255,255,255,.12);
+      }
+      @media (max-width: 520px) {
+        .hero-inner { flex-direction: column; align-items: flex-start; }
+        .hero h1 { font-size: 1.7rem; }
+        .hero img.egg { width: 84px; height: 84px; }
+      }
+
+      /* ---------- chapter nav ---------- */
+      .chapters {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+        margin: 14px -16px 0; padding: 10px 16px;
+        background: var(--bg);
+      }
+      .chapters::-webkit-scrollbar { display: none; }
+      .chapters a {
+        flex: none; text-decoration: none; color: var(--ink);
+        border: 2px solid var(--border); background: var(--surface);
+        border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .92rem;
+        min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .chapters a:active { transform: translateY(1px); }
+
+      /* ---------- cards & blocks ---------- */
+      .card {
+        margin-top: 22px; border: 2.5px solid var(--border); border-radius: 26px;
+        background: var(--surface); padding: 20px; box-shadow: var(--shadow);
+        scroll-margin-top: 70px;
+      }
+      .tile { background: var(--surface2); border-radius: 18px; padding: 12px 14px; }
+      .tile + .tile { margin-top: 8px; }
+      .tile .t { font-weight: 900; }
+      .grid2 { display: grid; gap: 10px; }
+      @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid2 .tile + .tile { margin-top: 0; } }
+      ul.clean, ol.clean { margin: 8px 0; padding-left: 22px; }
+      ul.clean li, ol.clean li { margin: 5px 0; }
+
+      /* ---------- faq ---------- */
+      .faq-form { display: flex; gap: 8px; margin-top: 12px; }
+      .faq-form input {
+        flex: 1; min-width: 0; border: 2px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--ink); padding: 8px 16px; font-size: 1rem;
+        font-family: inherit;
+      }
+      .btn {
+        border: 2px solid var(--border); border-radius: 999px; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink);
+        font-weight: 900; font-size: .95rem; padding: 8px 20px; font-family: inherit;
+        box-shadow: 0 2px 0 var(--border);
+      }
+      .btn:active { transform: translateY(2px); box-shadow: none; }
+      .btn.ghost { background: var(--surface); color: var(--ink); }
+      .faq-answer {
+        margin-top: 12px; border: 2px dashed var(--accent); border-radius: 18px;
+        padding: 12px 14px; background: var(--surface2); display: none;
+      }
+      .faq-answer.show { display: block; }
+      .faq-answer .who { font-size: .8rem; font-weight: 900; color: var(--accent); letter-spacing: .06em; }
+      .faq-answer p { margin: 2px 0 0; white-space: pre-wrap; }
+      .faq-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .faq-quick button {
+        border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font-size: .88rem; font-weight: 700;
+        cursor: pointer; font-family: inherit;
+      }
+
+      /* ---------- tracker ---------- */
+      .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .pill {
+        border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 15px; font-weight: 800; font-size: .93rem;
+        cursor: pointer; font-family: inherit; min-height: 2.5rem;
+      }
+      .pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      .steppers { display: flex; gap: 10px; margin-top: 14px; }
+      .stepper { flex: 1; background: var(--surface2); border-radius: 18px; padding: 12px 8px; text-align: center; min-width: 0; }
+      .stepper .ic { font-size: 1.5rem; line-height: 1; }
+      .stepper .lb { font-weight: 900; font-size: .92rem; margin-top: 2px; }
+      .stepper .vl { font-family: "Baloo 2", sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.1; }
+      .stepper .goal { font-size: .78rem; color: var(--dim); }
+      .stepper .row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+      .stepper button {
+        width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; font-weight: 900;
+        border: 2px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer;
+        font-family: inherit; line-height: 1;
+      }
+      .stepper button.plus { background: var(--accent); color: var(--accent-ink); }
+      .predict { margin-top: 14px; background: var(--surface2); border-radius: 18px; padding: 14px 16px; }
+      .predict .big { font-family: "Baloo 2", "Noto Sans TC", sans-serif; font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
+      .tasks { margin-top: 12px; display: grid; gap: 8px; }
+      .task {
+        display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left;
+        border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+        border-radius: 16px; padding: 10px 12px; cursor: pointer; font-family: inherit;
+      }
+      .task .box {
+        flex: none; width: 26px; height: 26px; border-radius: 8px; margin-top: 2px;
+        border: 2.5px solid var(--border); background: var(--surface);
+        display: grid; place-items: center; font-weight: 900; color: transparent; font-size: 1rem;
+      }
+      .task.done .box { background: var(--mint); color: #fff; }
+      .task.done .tt { text-decoration: line-through; opacity: .65; }
+      .task .tt { font-weight: 800; font-size: .97rem; }
+      .task .hh { display: block; font-size: .82rem; color: var(--dim); font-weight: 500; }
+      .task .cnt { margin-left: auto; flex: none; font-weight: 900; font-size: .85rem; color: var(--dim); padding-top: 4px; }
+
+      /* ---------- tables that reflow ---------- */
+      .rows { margin-top: 12px; border: 2px solid var(--border); border-radius: 18px; overflow: hidden; }
+      .rowline { display: flex; gap: 12px; padding: 11px 14px; background: var(--surface); }
+      .rowline + .rowline { border-top: 1.5px solid var(--surface2); }
+      .rowline:nth-child(even) { background: var(--surface2); }
+      .rowline .k { flex: none; font-weight: 900; }
+      .lvl .k {
+        width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: var(--accent); color: var(--accent-ink);
+        font-family: "Baloo 2", sans-serif; font-size: 1.15rem;
+      }
+      .lvl .cond { font-weight: 900; }
+      .sched .k { font-family: "Baloo 2", monospace; min-width: 128px; }
+      @media (max-width: 520px) {
+        .lvl { flex-direction: row; }
+        .sched { flex-wrap: wrap; gap: 4px 12px; }
+        .sched .k { min-width: 0; }
+      }
+
+      /* ---------- evolution ---------- */
+      .route { border: 2.5px solid var(--border); border-radius: 22px; padding: 16px; margin-top: 12px; background: var(--surface); }
+      .route .fam { font-weight: 900; font-size: 1.05rem; }
+      .adults { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+      @media (min-width: 620px) { .adults { grid-template-columns: repeat(4, 1fr); } }
+      .adult {
+        border: 2px solid var(--border); border-radius: 16px; background: var(--surface2);
+        color: var(--ink); padding: 10px 12px; text-align: left; cursor: pointer; font-family: inherit;
+      }
+      .adult .nm { display: block; font-weight: 900; font-size: 1rem; }
+      .adult .tr { display: block; font-size: .78rem; color: var(--dim); margin-top: 1px; }
+      .adult[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      .adult[aria-pressed="true"] .tr { color: var(--accent-ink); opacity: .85; }
+      .foods { margin: 12px 0 0; padding: 0; list-style: none; }
+      .foods li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; padding: 5px 0; border-top: 1.5px dashed var(--surface2); font-size: .93rem; }
+      .foods li:first-child { border-top: none; }
+      .foods .pts { font-family: "Baloo 2", monospace; font-weight: 800; color: var(--coral); }
+      .foods .src { color: var(--dim); font-size: .85rem; }
+      .goalbox { border: 2.5px solid var(--sun); border-radius: 22px; padding: 16px; margin-top: 14px; background: var(--surface); }
+
+      footer { margin-top: 30px; font-size: .82rem; color: var(--dim); line-height: 1.7; }
+      footer a { color: var(--accent); }
+      .warn { border-left: 5px solid var(--coral); background: var(--surface2); border-radius: 0 14px 14px 0; padding: 10px 14px; margin-top: 12px; font-size: .93rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <svg class="stars" width="100%" height="100%" aria-hidden="true">
+          <g fill="#ffffff">
+            <circle cx="6%" cy="22%" r="2"/><circle cx="14%" cy="64%" r="1.4"/><circle cx="30%" cy="12%" r="1.6"/>
+            <circle cx="48%" cy="30%" r="1.2"/><circle cx="58%" cy="10%" r="2"/><circle cx="70%" cy="55%" r="1.3"/>
+            <circle cx="82%" cy="18%" r="1.7"/><circle cx="90%" cy="70%" r="1.4"/><circle cx="95%" cy="38%" r="2"/>
+            <circle cx="38%" cy="78%" r="1.2"/><circle cx="66%" cy="84%" r="1.5"/><circle cx="22%" cy="88%" r="1.3"/>
+          </g>
+        </svg>
+        <div class="hero-inner">
+          <img class="egg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjx0aXRsZT5CYWJ5bWFydXRjaGk8L3RpdGxlPjxwYXRoIGZpbGw9IiMwMDAwNjAiIGQ9Ik0xMyAxM2g2djFoLTZ6TTExIDE0aDJ2MWgtMnpNMTkgMTRoMnYxaC0yek05IDE1aDJ2MWgtMnpNMjEgMTVoMnYxaC0yek04IDE2aDF2MWgtMXpNMjMgMTZoMXYxaC0xek03IDE3aDF2MWgtMXpNMjQgMTdoMXYxaC0xek03IDE4aDF2MWgtMXpNMjQgMThoMXYxaC0xek02IDE5aDF2MWgtMXpNMjUgMTloMXYxaC0xek02IDIwaDF2MWgtMXpNMjUgMjBoMXYxaC0xek01IDIxaDF2MWgtMXpNOSAyMWgydjFoLTJ6TTE3IDIxaDJ2MWgtMnpNMjYgMjFoMXYxaC0xek01IDIyaDF2MWgtMXpNOSAyMmgydjFoLTJ6TTE3IDIyaDJ2MWgtMnpNMjYgMjJoMXYxaC0xek01IDIzaDF2MWgtMXpNMjYgMjNoMXYxaC0xek01IDI0aDF2MWgtMXpNMTMgMjRoMnYxaC0yek0yNiAyNGgxdjFoLTF6TTUgMjVoMXYxaC0xek0yNiAyNWgxdjFoLTF6TTUgMjZoMXYxaC0xek0yNiAyNmgxdjFoLTF6TTYgMjdoMXYxaC0xek0yNSAyN2gxdjFoLTF6TTYgMjhoMXYxaC0xek0yNSAyOGgxdjFoLTF6TTcgMjloMXYxaC0xek0yNCAyOWgxdjFoLTF6TTggMzBoMnYxaC0yek0yMiAzMGgydjFoLTJ6TTEwIDMxaDEydjFoLTEyeiIvPjxwYXRoIGZpbGw9IiNmOGY4ZDgiIGQ9Ik0xMyAxNGgydjFoLTJ6TTExIDE1aDJ2MWgtMnpNOSAxNmgydjFoLTJ6TTggMTdoMnYxaC0yek04IDE4aDF2MWgtMXpNNyAxOWgxdjFoLTF6TTcgMjBoMXYxaC0xek02IDIxaDF2MWgtMXpNNiAyMmgxdjFoLTF6TTYgMjNoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNmOGYwOTAiIGQ9Ik0xNSAxNGgzdjFoLTN6TTEzIDE1aDd2MWgtN3pNMTEgMTZoMTB2MWgtMTB6TTEwIDE3aDEydjFoLTEyek05IDE4aDE0djFoLTE0ek04IDE5aDE2djFoLTE2ek04IDIwaDE2djFoLTE2ek03IDIxaDJ2MWgtMnpNMTEgMjFoNnYxaC02ek0xOSAyMWg2djFoLTZ6TTcgMjJoMnYxaC0yek0xMSAyMmg2djFoLTZ6TTE5IDIyaDZ2MWgtNnpNNyAyM2gxOHYxaC0xOHpNNiAyNGg3djFoLTd6TTE1IDI0aDEwdjFoLTEwek02IDI1aDE5djFoLTE5ek02IDI2aDE4djFoLTE4ek03IDI3aDE3djFoLTE3ek04IDI4aDE1djFoLTE1ek05IDI5aDEydjFoLTEyeiIvPjxwYXRoIGZpbGw9IiNmOGU4NTAiIGQ9Ik0xOCAxNGgxdjFoLTF6TTIwIDE1aDF2MWgtMXpNMjEgMTZoMnYxaC0yek0yMiAxN2gydjFoLTJ6TTIzIDE4aDF2MWgtMXpNMjQgMTloMXYxaC0xek0yNCAyMGgxdjFoLTF6TTI1IDIxaDF2MWgtMXpNMjUgMjJoMXYxaC0xek0yNSAyM2gxdjFoLTF6TTI1IDI0aDF2MWgtMXpNMjUgMjVoMXYxaC0xek0yNCAyNmgydjFoLTJ6TTI0IDI3aDF2MWgtMXpNNyAyOGgxdjFoLTF6TTIzIDI4aDJ2MWgtMnpNOCAyOWgxdjFoLTF6TTIxIDI5aDN2MWgtM3pNMTAgMzBoMTJ2MWgtMTJ6Ii8+PC9zdmc+Cg==" alt="寶寶吉機台點陣圖" width="104" height="104" />
+          <div>
+            <div class="machine">塔麻歌子樂園機 TAMAGOTCHI PARADISE</div>
+            <h1>電子雞大師<br />霓虹機攻略</h1>
+            <p>開機、按鍵、實驗室、第一顆蛋、每天照顧、作息表、三顆星球的成長路線與星系等級——霓虹機要查的都在這一頁。寶寶吉是三顆星球共同的起點。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>🪐 宇宙星球</span><span>🌍 新塔麻星球</span><span>🍓 塔麻星球</span>
+          <span>星系等級 0–10</span><span>黑洞來襲：每月 9／19／29 日</span>
+        </div>
+      </header>
+
+      <nav class="chapters" aria-label="章節">
+        <a href="#faq">快速問答</a>
+        <a href="#tracker">養成記錄</a>
+        <a href="#basics">開機與按鍵</a>
+        <a href="#lab">實驗室</a>
+        <a href="#egg">第一顆蛋</a>
+        <a href="#care">每日照顧</a>
+        <a href="#schedule">作息時間</a>
+        <a href="#evo">成長路線</a>
+        <a href="#levels">星系等級</a>
+        <a href="#next">下一代</a>
+        <a href="#notes">注意事項</a>
+      </nav>
+
+      <!-- ================= FAQ ================= -->
+      <section class="card" id="faq">
+        <h2>快速問答 💬</h2>
+        <p class="small dim">打關鍵字就能查霓虹機常見問題，答案都出自本頁攻略。先點下面的熱門問題，或自己輸入。</p>
+        <div class="faq-quick" id="faqQuick"></div>
+        <form class="faq-form" id="faqForm">
+          <label class="sr" for="faqInput" style="position:absolute;left:-9999px;">輸入問題</label>
+          <input id="faqInput" type="text" placeholder="例如：銀河吉怎麼養？黑洞什麼時候來？" autocomplete="off" />
+          <button class="btn" type="submit">問</button>
+        </form>
+        <div class="faq-answer" id="faqAnswer" aria-live="polite">
+          <span class="who">電子雞大師</span>
+          <p id="faqAnswerText"></p>
+        </div>
+      </section>
+
+      <!-- ================= TRACKER ================= -->
+      <section class="card" id="tracker">
+        <h2>我的養成記錄 🐣</h2>
+        <p class="small dim">選星球和階段，再把細胞畫面上的太陽／飯糰／龍捲風數目按進來，下方會即時算出這隻成年會變成誰。</p>
+
+        <h3>現在在哪顆星球？</h3>
+        <div class="pill-group" id="trkPlanets" role="group" aria-label="星球"></div>
+        <h3>目前階段</h3>
+        <div class="pill-group" id="trkStages" role="group" aria-label="階段"></div>
+        <h3>青年路線（幼兒期食物標記決定）</h3>
+        <div class="pill-group" id="trkRoutes" role="group" aria-label="青年路線"></div>
+
+        <div class="steppers">
+          <div class="stepper">
+            <div class="ic" aria-hidden="true">☀️</div><div class="lb">太陽</div>
+            <div class="vl" id="vSuns">0</div><div class="goal">完美要 5 個</div>
+            <div class="row">
+              <button type="button" data-step="suns:-1" aria-label="太陽減一">−</button>
+              <button type="button" class="plus" data-step="suns:1" aria-label="太陽加一">＋</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <div class="ic" aria-hidden="true">🍙</div><div class="lb">飯糰</div>
+            <div class="vl" id="vRice">0</div><div class="goal">完美要 5 個</div>
+            <div class="row">
+              <button type="button" data-step="rice:-1" aria-label="飯糰減一">−</button>
+              <button type="button" class="plus" data-step="rice:1" aria-label="飯糰加一">＋</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <div class="ic" aria-hidden="true">🌀</div><div class="lb">龍捲風</div>
+            <div class="vl" id="vMist">0</div><div class="goal">完美要 0 個</div>
+            <div class="row">
+              <button type="button" data-step="mist:-1" aria-label="龍捲風減一">−</button>
+              <button type="button" class="plus" data-step="mist:1" aria-label="龍捲風加一">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="predict">
+          <div class="small dim">照目前數字，成年會變成</div>
+          <div class="big" id="predictName">—</div>
+          <div class="small" id="predictNote"></div>
+        </div>
+
+        <h3>今日照顧清單 <span class="small dim" id="taskCount"></span></h3>
+        <p class="small dim">點一下就勾掉，照著走一天就不漏餵。</p>
+        <div class="tasks" id="taskList"></div>
+      </section>
+
+      <!-- ================= BASICS ================= -->
+      <section class="card" id="basics">
+        <h2>第一次開機與按鍵</h2>
+        <ol class="clean">
+          <li><b>裝電池</b>：裝入兩顆 4 號（AAA）電池，照電池槽正負極方向放。</li>
+          <li><b>選語言</b>：首次開機先選語言，想看中文選「中文（簡體）」。確認前再看一次——日後沒辦法直接在設定裡換語言。</li>
+          <li><b>設定時鐘、生日和名稱</b>：先對好日期和上午／下午，機內作息與活動都看這個時間；再輸入生日，替自己的星系取名。</li>
+        </ol>
+        <h3>縮放旋鈕與 A／B／C 鍵</h3>
+        <ul class="clean">
+          <li><b>轉動右上旋鈕</b>：切換遠近畫面；<b>短按旋鈕</b>：確認選項；<b>長按旋鈕</b>：打開實驗室。</li>
+          <li>螢幕下方從左到右是 <b>A（選擇）、B（確認）、C（返回）</b>。</li>
+          <li>試著從最遠的畫面一路轉近，看每一層能做什麼。</li>
+        </ul>
+        <div class="grid2" style="margin-top:12px;">
+          <div class="tile"><div class="t">星球畫面</div><p class="small">看星系等級、擺裝飾、去旅行或選通訊。</p></div>
+          <div class="tile"><div class="t">場地畫面</div><p class="small">尋蛋、放娛樂器具和清理便便；想換星球時看場地選項。</p></div>
+          <div class="tile"><div class="t">角色畫面</div><p class="small">餵食、洗澡和陪玩都在這裡。幼兒期起依機內時間按 A 叫醒（06:00–09:59）或哄睡（19:00–21:59）。</p></div>
+          <div class="tile"><div class="t">細胞畫面</div><p class="small">檢查飽食、心情和成長標記；生病時也在這裡治療。</p></div>
+        </div>
+      </section>
+
+      <!-- ================= LAB ================= -->
+      <section class="card" id="lab">
+        <h2>實驗室（長按旋鈕）</h2>
+        <div style="margin-top:10px;">
+          <div class="tile"><div class="t">信息｜看進度</div><p class="small">查看使用者資訊和任務，確認還差幾次就能拿獎盃。</p></div>
+          <div class="tile"><div class="t">小遊戲｜賺點數</div><p class="small">選一款順手的遊戲累積 G，留著買食物和道具。</p></div>
+          <div class="tile"><div class="t">商店｜購物與料理</div><p class="small">想先買起來備用，選「道具 → 食物」：挑好品項、確認價格和手上的 G 再付款，買好的食物放進倉庫；要餵時回角色畫面選「飲食 → 食物」。想現在就吃，選「飲食」：先尋蛋收集食材，再到商店挑料理，核對配方食材和數量，請廚師做完塔麻直接吃掉。娛樂器具和行星裝飾會輪替，食物、零食達到指定等級後就能常駐購買。</p></div>
+          <div class="tile"><div class="t">商店碼｜兌換</div><p class="small">拿到 8 位數字，從「商店 → 商店碼」依序輸入前四碼和後四碼（中間空格不用輸入），成功後回商店找解鎖的商品用 G 購買。碼裡若含英文字母，先確認是不是實驗室碼。</p></div>
+          <div class="tile"><div class="t">幫助｜保母與換代</div><p class="small">白天沒空照顧時請拓麻保姆幫忙（每次 300 G，最晚顧到 19:00）。塔麻成年後，也是在這裡進「蛋寶商談」選下一代的取得方式。</p></div>
+          <div class="tile"><div class="t">研究記錄｜查收藏</div><p class="small">看收藏進度；想輸入實驗室碼，選「拓麻顯微鏡 → 實驗室碼」。</p></div>
+          <div class="tile"><div class="t">設定｜調整機器</div><p class="small">時間、日期、音量和亮度都在這裡。</p></div>
+        </div>
+      </section>
+
+      <!-- ================= EGG ================= -->
+      <section class="card" id="egg">
+        <h2>第一顆蛋孵化時間軸</h2>
+        <p class="small dim">以一直留在同一個星球為例；想養巨型寶寶吉時，換星球與回應方式不同（見最後一點）。</p>
+        <div style="margin-top:10px;">
+          <div class="tile"><div class="t">剛孵出</div><p class="small">先餵奶、陪玩，有便便就回場地清理。時間從孵出這一刻開始算。</p></div>
+          <div class="tile"><div class="t">約 10 分鐘</div><p class="small">看到生病提示，轉到細胞畫面，按任一鍵清除細菌。</p></div>
+          <div class="tile"><div class="t">約 30–35 分鐘</div><p class="small">寶寶會短暫午睡。醒來若仍在生病，先治療才能換星球。</p></div>
+          <div class="tile"><div class="t">約 65 分鐘</div><p class="small">一直在同一星球、集滿 4 個相同場地標記時會出現成長呼叫；轉進細胞畫面，依提示吸收標記，就進化成該星球的幼兒。</p></div>
+          <div class="tile"><div class="t">成長呼叫的回應規則</div><p class="small">每次呼叫後約有 15 分鐘可以回應。第一次逾時，這組標記會清掉，重新集滿 4 個相同標記才會再次呼叫；如果前兩次都沒回應，第三次集滿會直接進化，不再等 15 分鐘。</p></div>
+          <div class="tile"><div class="t">中途換星球會怎樣</div><p class="small">標記可能分散。孵出滿 4 小時後，若第三次成長呼叫還沒出現、當下也未集滿 4 個相同標記，寶寶就會變成巨型寶寶吉。</p></div>
+          <div class="tile"><div class="t">想加快升級</div><p class="small">先把第一隻養到成年，透過配對或領新蛋升到星系等級 4，解鎖第二顆星球後，再參考巨型寶寶吉的養法換星球、抓呼叫時機。</p></div>
+        </div>
+      </section>
+
+      <!-- ================= CARE ================= -->
+      <section class="card" id="care">
+        <h2>每天要照顧什麼</h2>
+        <p class="small dim">先看細胞畫面，再依飽食、心情和健康狀態決定怎麼照顧。</p>
+        <div style="margin-top:10px;">
+          <div class="tile"><div class="t">餓了、心情低落</div><p class="small">在角色畫面選「飲食」餵食，或選「一起玩耍」補心情。幼兒期起，數值歸零呼叫後約 15 分鐘沒補回來，就會累積龍捲風。</p></div>
+          <div class="tile"><div class="t">變髒、場地有便便</div><p class="small">塔麻身上髒了，到角色畫面選「飲食 → 保養」洗澡；清地上的便便要轉到場地畫面選「清理便便」。每一坨便便放約 1 小時就會變黑：趁變黑前清掉可以回收成旅行燃料，變黑後再清就拿不到燃料；場地累積到 6 坨黑便便，塔麻會生病——即使變黑也要清掉，生病再到細胞畫面治療。</p></div>
+          <div class="tile"><div class="t">生病或受傷</div><p class="small">拉近到細胞畫面：生病時按鍵清除畫面上的細菌；突發事件受傷，依提示連按按鍵直到恢復。</p></div>
+          <div class="tile"><div class="t">上班、上課沒空照顧</div><p class="small">先餵飽，再長按旋鈕選「幫助 → 拓麻保姆」，每次 300 G，最晚照顧到 19:00。</p></div>
+        </div>
+        <h3>龍捲風、生病和死神的關係</h3>
+        <ul class="clean">
+          <li>龍捲風記錄的是照顧失誤，和生病次數分開計算。</li>
+          <li>心情歸零不會累積挨餓時間，但錯過呼叫可能生病；心情維持在 0 也會再呼叫，幼兒期約隔 20 分鐘、青年期約隔 30 分鐘。</li>
+          <li>飽食歸零就先餵食補 1 格；看到細菌就到細胞畫面治療。</li>
+          <li>若死神出現，立刻回到角色畫面按鍵趕走牠。</li>
+        </ul>
+      </section>
+
+      <!-- ================= SCHEDULE ================= -->
+      <section class="card" id="schedule">
+        <h2>作息時間表</h2>
+        <p class="small dim">以樂園機顯示的時間為準。早上可以提早叫醒，晚上可以提早哄睡。</p>
+        <div class="rows">
+          <div class="rowline sched"><span class="k">06:00–09:59</span><b>早晨</b><span>可以喚醒塔麻</span></div>
+          <div class="rowline sched"><span class="k">10:00–18:59</span><b>白天</b><span>塔麻保持清醒</span></div>
+          <div class="rowline sched"><span class="k">19:00–21:59</span><b>晚間</b><span>可以讓塔麻就寢</span></div>
+          <div class="rowline sched"><span class="k">22:00–05:59</span><b>深夜</b><span>塔麻固定睡覺</span></div>
+        </div>
+        <ul class="clean">
+          <li><b>早上叫醒</b>：06:00–09:59 轉到角色畫面按 A，看到起床提示選「是」；想讓牠再睡一會兒選「否」，10:00 會自然醒來。</li>
+          <li><b>晚上哄睡</b>：19:00–21:59 在角色畫面按 A，看到就寢提示選「是」；想先餵食或陪玩選「否」，22:00 起進入固定睡眠。</li>
+          <li><b>按錯了</b>：只要還在可叫醒或就寢的時段，先等螢幕自動變黑，再喚醒螢幕、轉回角色畫面按 A，就能重新選擇。</li>
+          <li><b>寶寶期另外計時</b>：剛孵出約 30 分鐘會睡一小覺、約第 35 分鐘醒來；進入幼兒期後才照上表作息。</li>
+        </ul>
+      </section>
+
+      <!-- ================= EVO ================= -->
+      <section class="card" id="evo">
+        <h2>成長路線與食物標記</h2>
+        <p class="small">規則：寶寶期集<b>場地標記</b>決定幼兒；幼兒期同一食物系累積 <b>5 點</b>得到 1 個食物標記，標記最多的那一系決定青年；青年期再看照顧條件決定成體。點任一隻成體可以設為目標，下方會列出養成步驟。</p>
+        <p class="small dim">青年期的分階：龍捲風 0 個時，飯糰和太陽都要至少 5 個才算完美照顧，其中一項在 4 個以下就落到第二階；龍捲風 1 個以上時，只看龍捲風數量分階。</p>
+        <div class="pill-group" id="evoPlanets" role="group" aria-label="成長路線星球"></div>
+        <p class="small dim" id="evoPlanetInfo" style="margin-top:10px;"></p>
+        <div id="evoRoutes"></div>
+        <div class="goalbox">
+          <h3 style="margin-top:0;">養成 <span id="goalName">銀河吉</span> 的步驟</h3>
+          <ol class="clean" id="goalSteps"></ol>
+          <p class="small dim" id="goalSpecial"></p>
+          <p class="small dim">通用特殊成體：巨型寶寶吉＝寶寶期一直換星球、不集滿 4 個相同場地標記，孵出 4 小時後長成（不能用孵化換代）。用小白機特製食物飼養時可略過一般路線：選對星球，幼兒期和青年期各餵一次特製食物即可。</p>
+        </div>
+      </section>
+
+      <!-- ================= LEVELS ================= -->
+      <section class="card" id="levels">
+        <h2>星系等級與解鎖</h2>
+        <p class="small dim">霓虹機顯示的是<b style="color:var(--ink);">星系等級</b>。第 4 級與第 6 級各開放一顆新星球；第 6 級起要靠養新的一代升級，讓同一隻成年角色繼續長歲數不會升級。獎盃任務另外計算。</p>
+        <div class="rows" id="levelRows"></div>
+        <div class="warn"><b>已經成年，等級卻停在第 3 級？</b>先看下一級的條件：第 4 級要開始新一代（領新蛋或完成配對）。升到第 4 級後，再帶新一代切換到剛開放的星球，完成第 5 級目標。若選單不能換星球，先確認目前是寶寶期或幼兒期；看到生病提示時，先到細胞畫面治療，恢復後再試。</div>
+      </section>
+
+      <!-- ================= NEXT ================= -->
+      <section class="card" id="next">
+        <h2>成年後，怎麼開始下一代</h2>
+        <div style="margin-top:10px;">
+          <div class="tile"><div class="t">獲取蛋寶｜領新蛋（無遺傳）</div><p class="small">長按旋鈕 → 幫助 → 蛋寶商談 → 獲取蛋寶。成年塔麻留在星球成為前代，新的寶寶不會繼承原本的外觀。</p></div>
+          <div class="tile"><div class="t">孵化｜本機配對（有遺傳）</div><p class="small">在蛋寶商談選「孵化」，從目前成年角色所屬的星球挑選對象，每天最多嘗試 3 次。配對成功的寶寶有機會繼承其中一方的體色或眼睛。巨型寶寶吉無法用孵化換代，想換代請選獲取蛋寶。</p></div>
+          <div class="tile"><div class="t">配種｜通訊玩耍（有遺傳）</div><p class="small">兩台樂園機：兩台都在星球畫面按 A，選「通訊 → 玩耍」，雙方都成年才有機會配對，出現愛心代表成功。樂園機＋My Lab 小白機：小白機選「電腦 → 通訊 → 玩耍」挑庭院裡的塔麻，樂園機在星球畫面選「通訊 → 玩耍」；接好後任選一台按 B，記住小白機按鍵亮起的順序，倒數結束照順序按，兩顆一起亮就同時按；過關後若出現配種提示，連續兩次選「是」領新蛋。等小白機回到選單後再分開。</p></div>
+          <div class="tile"><div class="t">塔麻變成星星了</div><p class="small">在死亡畫面按住 C，再按一下 A，選「新蛋」重新開始。</p></div>
+        </div>
+      </section>
+
+      <!-- ================= NOTES ================= -->
+      <section class="card" id="notes">
+        <h2>注意事項（地雷清單）</h2>
+        <ul class="clean">
+          <li><b>語言選錯不能改</b>：首次開機選語言前先確認，設定裡沒辦法直接換。</li>
+          <li><b>混餵走無主導路線</b>：幼兒期各系標記並列最高，就變無主導標記青年。先決定目標，只累積同一系到 5 點，並到細胞畫面確認該系最多。</li>
+          <li><b>龍捲風從幼兒期累計</b>：跨階段不重置，拚完美照顧要從孵化那天盯緊；呼叫後約 15 分鐘沒補回數值就 +1。</li>
+          <li><b>便便要趁黑前清</b>：約 1 小時變黑，黑了清掉沒燃料；累積 6 坨黑便便會生病。</li>
+          <li><b>換星球看階段</b>：只能在寶寶期或幼兒期換；生病時先治療再換。寶寶期亂換星球標記會分散，超過 4 小時可能變巨型寶寶吉。</li>
+          <li><b>黑洞來襲（霓虹機限定）</b>：每月 9、19、29 日 10:00–19:00 留意警告，看到黑洞連按 A 幫星球脫離吸力；失敗先治療受傷的塔麻，再從道具清單重新擺放娛樂器具。</li>
+          <li><b>半價日先記好</b>：每月 5、15、25 日食品零食五折；10、20、30 日娛樂器具、裝飾道具五折（要看輪替組別與解鎖狀態）。流星許願在每月 7、14、21、28 日。</li>
+          <li><b>等級卡住先看條件</b>：第 6 級起靠新一代升級，同一隻成年養再久也不會升。</li>
+          <li><b>塔麻星球小彩蛋</b>：在第三顆星球，食物選單的顆粒飼料會變成麥片，別找不到。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>資料來源（2026-12-28 查閱；事實以該站霓虹機版為準，文字為本站整理改寫，角色與食物圖片未取自該站）：
+          <a href="https://tamaok.com/guide-basics?machine=neon" target="_blank" rel="noreferrer">塔麻新手橘子吉・樂園機詳細解說（霓虹機）</a>・
+          <a href="https://tamaok.com/regions" target="_blank" rel="noreferrer">角色成長圖鑑：霓虹機三顆星球</a>。
+          寶寶吉點陣圖 © BANDAI（來源：粉絲百科）。塔麻歌子／Tamagotchi 為 BANDAI 之商標，本頁為玩家自製非官方攻略。</p>
+      </footer>
+    </main>
+
+    <script>
+    (function () {
+      "use strict";
+
+      var TIERS = ["完美照顧", "失誤 0–1 次", "失誤 2–5 次", "失誤 6 次以上"];
+      var PLANETS = [
+        { id: "cosmic", name: "宇宙星球", emoji: "🪐", kid: "宇宙崽", unlock: "起始星球，開蛋就能來",
+          special: "連線隱藏角色機器兔吉（任一有標記青年，青年期內分別與另外兩種不同機型的樂園機連線玩耍）；基因角色外星人吉（皮庫皮庫青年）、外星怪吉（扭嚕扭嚕青年），需 My LAB 小白機。",
+          routes: [
+            { id: "a", family: "閃亮系", young: "皮庫皮庫青年", color: "#e63e6d",
+              adults: ["銀河吉", "守星吉", "親親吉", "水熊蟲吉"],
+              foods: [
+                { name: "閃亮水果", points: 2, source: "尋蛋：咚咚火山" },
+                { name: "閃亮莓果", points: 1, source: "尋蛋：咚咚火山" },
+                { name: "仰望星空派", points: 4, source: "商店購買或請廚師做", recipe: "閃亮水果 × 3", price: 800 },
+                { name: "無重力果汁", points: 4, source: "商店購買或請廚師做", recipe: "閃亮莓果 × 3", price: 700 }
+              ] },
+            { id: "b", family: "扭扭系", young: "扭嚕扭嚕青年", color: "#e8930c",
+              adults: ["星嘻嘻吉", "星波吉", "章魚貓吉", "火星熊吉"],
+              foods: [
+                { name: "扭扭火腿", points: 2, source: "尋蛋：咚咚泉" },
+                { name: "扭扭香腸", points: 1, source: "尋蛋：咚咚泉" },
+                { name: "侵略者三明治", points: 4, source: "商店購買或請廚師做", recipe: "扭扭火腿 × 3", price: 600 }
+              ] },
+            { id: "c", family: "旋轉系", young: "庫魯庫魯青年", color: "#0e7d99",
+              adults: ["花籃吉", "流星吉", "行星吉", "花生星吉"],
+              foods: [
+                { name: "圈圈年輪蛋糕", points: 2, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "莫比烏斯甜甜圈", points: 1, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "月面空翻甜甜圈", points: 4, source: "商店購買或請廚師做", recipe: "莫比烏斯甜甜圈 × 3", price: 500 }
+              ] },
+            { id: "d", family: "無主導標記", young: "咩咔咩咔青年", color: "#6c3ce9",
+              adults: ["機器豆丁吉", "宇航員吉", "探測器吉", "衛星鍋吉"], foods: [] }
+          ] },
+        { id: "newtama", name: "新塔麻星球", emoji: "🌍", kid: "新拓麻崽", unlock: "星系等級 4 解鎖（完成第一代換代）",
+          special: "此星球無連線隱藏角色；基因角色多達 17 隻（羞獅吉、寶石獸吉、霸王龍吉、鴨嘴吉、蛇頸龍吉、菊石吉、鳳凰吉、獅鷲吉、翼龍吉、九尾吉、麒麟吉、河童吉、考拉布吉、貓鼬吉、猩猩吉、猛獁象吉、雪人吉），需 My LAB 小白機。",
+          routes: [
+            { id: "a", family: "肉與胡蘿蔔系", young: "陸地青年", color: "#e63e6d",
+              adults: ["貓貓吉", "雪貂吉", "摩爾吉", "長臂吉"],
+              foods: [
+                { name: "大塊肉類", points: 2, source: "尋蛋：咚咚火山" },
+                { name: "胡蘿蔔", points: 1, source: "尋蛋：咚咚火山" },
+                { name: "胡蘿蔔絲", points: 4, source: "商店購買或請廚師做", recipe: "胡蘿蔔 × 3", price: 400 }
+              ] },
+            { id: "b", family: "海鮮系", young: "海洋青年", color: "#0e7d99",
+              adults: ["海豚吉", "阿活洛帕吉", "萌噠吉", "雨蛙吉"],
+              foods: [
+                { name: "海鮮", points: 2, source: "尋蛋：咚咚泉" },
+                { name: "貝類", points: 1, source: "尋蛋：咚咚泉" },
+                { name: "炸魚", points: 4, source: "商店購買或請廚師做", recipe: "海鮮 × 3", price: 800 },
+                { name: "海濱燒烤", points: 4, source: "商店購買或請廚師做", recipe: "貝類 × 3", price: 600 }
+              ] },
+            { id: "c", family: "雞肉與玉米系", young: "天空青年", color: "#e8930c",
+              adults: ["伙伙吉", "寶石吉", "飛鼠吉", "蝠吉"],
+              foods: [
+                { name: "整隻飛天雞", points: 2, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "玉米", points: 1, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "玉米片", points: 4, source: "商店購買或請廚師做", recipe: "玉米 × 3", price: 500 }
+              ] },
+            { id: "d", family: "無主導標記", young: "森林青年", color: "#6c3ce9",
+              adults: ["小熊貓吉", "鸚鵡吉", "小鹿吉", "雪兔吉"], foods: [] }
+          ] },
+        { id: "tama", name: "塔麻星球", emoji: "🍓", kid: "阿圓吉", unlock: "星系等級 6 解鎖（第 2 隻長到成年）",
+          special: "此星球無連線隱藏角色；基因角色便桶吉、便便吉、鯊鯊吉，需 My LAB 小白機。在這顆星球，食物選單裡的顆粒飼料會變成麥片。",
+          routes: [
+            { id: "a", family: "草莓系", young: "咕嚕咕嚕青年", color: "#e63e6d",
+              adults: ["玫玫吉", "芙朵吉", "卷琪子", "忍忍吉"],
+              foods: [
+                { name: "松茸", points: 2, source: "尋蛋：咚咚火山" },
+                { name: "草莓", points: 1, source: "尋蛋：咚咚火山" },
+                { name: "草莓甜塔", points: 4, source: "商店購買或請廚師做", recipe: "草莓 × 3", price: 800 }
+              ] },
+            { id: "b", family: "番茄與甜甜圈系", young: "綺羅綺羅青年", color: "#e8930c",
+              adults: ["甜心吉", "旋律吉", "萌莉吉", "黑豆吉"],
+              foods: [
+                { name: "拓麻甜甜圈", points: 2, source: "尋蛋：咚咚泉" },
+                { name: "番茄", points: 1, source: "尋蛋：咚咚泉" },
+                { name: "那不勒斯意麵", points: 4, source: "商店購買或請廚師做", recipe: "番茄 × 3", price: 700 }
+              ] },
+            { id: "c", family: "飯糰系", young: "呼哇呼哇青年", color: "#0e7d99",
+              adults: ["奈莉安吉", "牛奶吉", "丸丸吉", "哭哭吉"],
+              foods: [
+                { name: "飯糰", points: 2, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "長條麵包", points: 1, source: "尋蛋：咚咚火山・咚咚泉" },
+                { name: "飯糰便當", points: 4, source: "商店購買或請廚師做", recipe: "飯糰 × 3", price: 600 },
+                { name: "熱狗三明治", points: 4, source: "商店購買或請廚師做", recipe: "長條麵包 × 3", price: 500 }
+              ] },
+            { id: "d", family: "無主導標記", young: "拓麻拓麻青年", color: "#6c3ce9",
+              adults: ["豆丁吉", "大耳吉", "大嘴吉", "波吉"], foods: [] }
+          ] }
+      ];
+      var PLANET_MAP = {};
+      PLANETS.forEach(function (p) { PLANET_MAP[p.id] = p; });
+
+      var LEVELS = [
+        { lv: 0, cond: "初次開蛋", unlock: "從宇宙星球開始照顧" },
+        { lv: 1, cond: "第 1 隻長到幼兒期", unlock: "商店開放食物、零食，可玩初級小遊戲" },
+        { lv: 2, cond: "第 1 隻長到青年期", unlock: "可購買、擺放娛樂器具" },
+        { lv: 3, cond: "第 1 隻長到成年期", unlock: "可用蛋寶商談；新增海洋球池、摩天輪、旋轉木馬" },
+        { lv: 4, cond: "在蛋寶商談完成孵化或獲取蛋寶", unlock: "開放新塔麻星球和更多小遊戲" },
+        { lv: 5, cond: "第一次切換星球", unlock: "可體驗新星球的尋蛋食材、請廚師做料理" },
+        { lv: 6, cond: "第 2 隻長到成年期", unlock: "開放塔麻星球、普通難度、行星裝飾及出售道具；新增 17 項商品；旅行開放甜品行星、溫泉行星" },
+        { lv: 7, cond: "第 3 隻長到成年期", unlock: "新增絲帶禮帽、心情棒棒烤薄餅、元氣滿滿爆米花；旅行美食行星" },
+        { lv: 8, cond: "第 4 隻長到成年期", unlock: "新增貝殼帽、珠寶髮卡、紅／藍／綠色魔飲、超大份軟冰淇淋、睡眠好好草本茶；旅行繪畫行星" },
+        { lv: 9, cond: "第 5 隻長到成年期", unlock: "小遊戲可選困難難度；新增頭飾、粉／水藍／紫色魔飲、熱舞棒棒糖、亮閃閃飲品；旅行忍者行星" },
+        { lv: 10, cond: "第 6 隻長到成年期", unlock: "可隨時看製作人員名單；新增皇冠；旅行環保行星、音樂行星" }
+      ];
+
+      var TASKS = [
+        { id: "feed", label: "餵食補滿", target: 3, hint: "早／下午／睡前各一次，飯糰慢慢集滿 5 個" },
+        { id: "play", label: "一起玩耍補心情", target: 2, hint: "心情補滿，太陽慢慢集滿 5 個；小遊戲也能賺 G" },
+        { id: "egghunt", label: "找蛋遊戲（19:00 前）", target: 1, hint: "每隻每天 1 次；依目標食材選咚咚火山或咚咚泉" },
+        { id: "clean", label: "清便便", target: 2, hint: "趁變黑前清可回收旅行燃料；身上髒了去「保養」洗澡" },
+        { id: "check-cell", label: "看細胞畫面數標記", target: 1, hint: "太陽／飯糰／龍捲風與食物標記數好，更新到上方計數器" },
+        { id: "night", label: "睡前雙滿格", target: 1, hint: "19:00–21:59 在角色畫面按 A 哄睡；雙滿再睡半夜較不會呼叫" }
+      ];
+
+      var FAQ = [
+        { q: "銀河吉怎麼養？", keys: ["銀河吉"],
+          a: "銀河吉在宇宙星球，是「閃亮系」的完美照顧成體。步驟：① 寶寶期留在宇宙星球集滿 4 個場地標記 → 宇宙崽；② 幼兒期只累積閃亮系到 5 點 → 皮庫皮庫青年（最快：仰望星空派 +4 點，配方閃亮水果 × 3、800 G；或無重力果汁 +4 點，配方閃亮莓果 × 3、700 G；食材去咚咚火山尋蛋）；③ 青年期完美照顧：0 龍捲風＋飯糰、太陽各補滿至少 5 次，數值歸零呼叫後 15 分鐘內處理，就會長成銀河吉。" },
+        { q: "黑洞來襲是什麼時候？", keys: ["黑洞"],
+          a: "黑洞來襲是霓虹機限定事件：每月 9、19、29 日的 10:00–19:00 留意警告。看到黑洞時連按 A，幫星球脫離吸力；失敗的話先到細胞畫面治療受傷的塔麻，再從道具清單把被吸走的娛樂器具重新擺回去。" },
+        { q: "實驗室怎麼開？", keys: ["實驗室", "旋鈕", "長按"],
+          a: "長按右上方的縮放旋鈕就能打開實驗室。裡面有：信息（看進度和獎盃任務）、小遊戲（賺 G）、商店（買道具／請廚師做料理／輸商店碼）、幫助（請保母、蛋寶商談換代）、研究記錄（收藏與實驗室碼）、設定（時間、音量、亮度）。短按旋鈕是確認，轉動是切換遠近畫面。" },
+        { q: "龍捲風怎麼來的？可以消除嗎？", keys: ["龍捲風", "失誤", "照顧失誤"],
+          a: "龍捲風就是照顧失誤：幼兒期起，飽食或心情歸零呼叫後約 15 分鐘沒補回來就 +1，跨階段累計、不會重置。青年期分階看它：0 個且飯糰太陽各 ≥5 是完美照顧；1 個（或 0 個但沒補滿）是第二階；2–5 個第三階；6 個以上第四階。龍捲風消不掉，只能守住別再增加，或把力氣留給下一代。" },
+        { q: "巨型寶寶吉怎麼養？", keys: ["巨型寶寶吉", "巨型"],
+          a: "寶寶期一直換星球、不要集滿 4 個相同場地標記：標記分散後，孵出滿 4 小時、第三次成長呼叫還沒出現時，寶寶就會變成巨型寶寶吉。注意牠不能用「孵化」換代，之後換代要選「獲取蛋寶」領新蛋。" },
+        { q: "沒空照顧怎麼辦？保母怎麼請？", keys: ["保母", "保姆", "沒空", "上班", "上課"],
+          a: "先把塔麻餵飽，再長按旋鈕進實驗室選「幫助 → 拓麻保姆」，每次 300 G，最晚照顧到 19:00。睡前記得自己接手哄睡（19:00–21:59 在角色畫面按 A）。" },
+        { q: "半價日是哪幾天？", keys: ["半價", "五折", "折扣", "流星", "許願"],
+          a: "每月 5、15、25 日：食品、零食五折；每月 10、20、30 日：娛樂器具、裝飾道具五折（要看輪替組別與解鎖狀態）。流星許願在每月 7、14、21、28 日。要買貴的料理或器具，先把 G 存好等半價日。" },
+        { q: "等級卡住了怎麼辦？", keys: ["等級", "升級", "卡住", "星系等級"],
+          a: "先對照「星系等級」章節看下一級條件。最常見的是停在第 3 級：第 4 級要開始新一代（領新蛋或完成配對），不是把同一隻養更久。第 6 級起每一級都要新的一代長到成年，同一隻成年角色繼續長歲數不會升級。" },
+        { q: "便便變黑會怎樣？", keys: ["便便", "變黑", "大便"],
+          a: "每一坨便便放約 1 小時就會變黑。趁變黑前清掉可以回收成旅行燃料，變黑後再清就拿不到燃料；場地累積到 6 坨黑便便，塔麻會生病。即使變黑也要清掉，生病再到細胞畫面治療。" },
+        { q: "語言選錯了能改嗎？", keys: ["語言", "中文", "簡體"],
+          a: "不行。語言在首次開機時決定，日後沒辦法直接在設定裡換，所以選之前先確認：想看中文就選「中文（簡體）」。" },
+        { q: "第一顆蛋多久會進化？", keys: ["孵化", "第一顆蛋", "多久進化", "寶寶"],
+          a: "時間軸（留在同一星球）：剛孵出先餵奶陪玩；約 10 分鐘出現生病提示，去細胞畫面按任一鍵清細菌；約 30–35 分鐘短暫午睡；約 65 分鐘集滿 4 個相同場地標記會出現成長呼叫，去細胞畫面吸收標記就進化成該星球的幼兒。呼叫後約 15 分鐘內要回應，逾時標記會清掉重集。" },
+        { q: "下一代怎麼換？有遺傳嗎？", keys: ["下一代", "換代", "蛋寶", "遺傳", "配對", "配種"],
+          a: "成年後長按旋鈕 → 幫助 → 蛋寶商談。三種方式：「獲取蛋寶」直接領新蛋、無遺傳，前代留在星球；「孵化」本機配對、有遺傳（每天最多 3 次），寶寶有機會繼承體色或眼睛；「配種」是兩台機器通訊玩耍，雙方成年才有機會。巨型寶寶吉不能用孵化，只能獲取蛋寶。" },
+        { q: "貓貓吉怎麼養？", keys: ["貓貓吉"],
+          a: "貓貓吉在新塔麻星球（星系等級 4 解鎖），是「肉與胡蘿蔔系」的完美照顧成體。幼兒期只累積肉與胡蘿蔔系到 5 點 → 陸地青年（最快：胡蘿蔔絲 +4 點，配方胡蘿蔔 × 3、400 G；食材大塊肉類 +2、胡蘿蔔 +1，去咚咚火山尋蛋）；青年期 0 龍捲風＋飯糰、太陽各補滿至少 5 次，就會長成貓貓吉。" },
+        { q: "什麼時候睡覺？怎麼叫醒？", keys: ["睡覺", "叫醒", "哄睡", "作息", "起床"],
+          a: "作息看機內時間：06:00–09:59 可叫醒（角色畫面按 A 選「是」，選「否」10:00 自然醒）；10:00–18:59 保持清醒；19:00–21:59 可哄睡（按 A 選「是」）；22:00–05:59 固定睡覺。寶寶期例外：剛孵出約 30 分鐘會睡一小覺、約 35 分鐘醒來。" }
+      ];
+
+      function $(id) { return document.getElementById(id); }
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      /* ---------- FAQ ---------- */
+      var faqAnswer = $("faqAnswer"), faqText = $("faqAnswerText");
+      function showAnswer(text) { faqText.textContent = text; faqAnswer.classList.add("show"); }
+      var quick = $("faqQuick");
+      FAQ.slice(0, 6).forEach(function (f) {
+        var b = el("button", null, f.q);
+        b.type = "button";
+        b.addEventListener("click", function () { showAnswer(f.a); });
+        quick.appendChild(b);
+      });
+      $("faqForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var q = $("faqInput").value.trim();
+        if (!q) { showAnswer("先輸入想問的問題，例如「銀河吉怎麼養？」或「黑洞什麼時候來？」"); return; }
+        for (var i = 0; i < FAQ.length; i++) {
+          for (var j = 0; j < FAQ[i].keys.length; j++) {
+            if (q.indexOf(FAQ[i].keys[j]) >= 0) { showAnswer(FAQ[i].a); return; }
+          }
+        }
+        // also try matching any character name in the growth data
+        for (var p = 0; p < PLANETS.length; p++) {
+          var pl = PLANETS[p];
+          for (var r = 0; r < pl.routes.length; r++) {
+            var rt = pl.routes[r];
+            for (var a = 0; a < rt.adults.length; a++) {
+              if (q.indexOf(rt.adults[a]) >= 0) {
+                showAnswer(rt.adults[a] + "在" + pl.name + "（" + pl.unlock + "），路線是「" + rt.family + "」：幼兒期累積這一系 5 點變成" + rt.young + "，青年期照顧條件是「" + TIERS[a] + "」" + (a === 0 ? "（且飯糰、太陽各補滿至少 5 次）" : "") + "。完整食物清單在下方「成長路線」章節，點 " + rt.adults[a] + " 就有逐步養成步驟。");
+                return;
+              }
+            }
+          }
+        }
+        showAnswer("這個問題本頁的速查還沒收錄。先翻下方章節：開機按鍵看「開機與按鍵」、買東西看「實驗室」、進化看「成長路線」、升級看「星系等級」。熱門問題也可以直接點上面的按鈕。");
+      });
+
+      /* ---------- levels ---------- */
+      var levelRows = $("levelRows");
+      LEVELS.forEach(function (l) {
+        var row = el("div", "rowline lvl");
+        row.appendChild(el("span", "k", String(l.lv)));
+        var mid = el("div");
+        mid.appendChild(el("div", "cond", l.cond));
+        mid.appendChild(el("div", "small dim", l.unlock));
+        row.appendChild(mid);
+        levelRows.appendChild(row);
+      });
+
+      /* ---------- evolution explorer ---------- */
+      var state = { planet: "cosmic", stage: "kid", route: "a", suns: 0, rice: 0, mist: 0, goal: "銀河吉" };
+      var evoPlanetId = "cosmic";
+      var tasksDone = {};
+
+      function tierIndex(s) {
+        if (s.mist >= 6) return 3;
+        if (s.mist >= 2) return 2;
+        if (s.mist === 0 && s.suns >= 5 && s.rice >= 5) return 0;
+        return 1;
+      }
+      function findGoal(name) {
+        for (var i = 0; i < PLANETS.length; i++) {
+          var pl = PLANETS[i];
+          for (var j = 0; j < pl.routes.length; j++) {
+            var idx = pl.routes[j].adults.indexOf(name);
+            if (idx >= 0) return { planet: pl, route: pl.routes[j], tier: idx };
+          }
+        }
+        return null;
+      }
+
+      function pillGroup(container, items, current, onPick) {
+        container.innerHTML = "";
+        items.forEach(function (it) {
+          var b = el("button", "pill", it.label);
+          b.type = "button";
+          if (it.aria) b.setAttribute("aria-label", it.aria);
+          b.setAttribute("aria-pressed", it.id === current ? "true" : "false");
+          if (it.color && it.id === current) { b.style.background = it.color; b.style.color = "#fff"; }
+          b.addEventListener("click", function () { onPick(it.id); });
+          container.appendChild(b);
+        });
+      }
+
+      function renderTracker() {
+        pillGroup($("trkPlanets"), PLANETS.map(function (p) { return { id: p.id, label: p.emoji + " " + p.name, aria: "記錄星球：" + p.name }; }), state.planet, function (id) {
+          state.planet = id; state.route = "a"; renderTracker();
+        });
+        var stages = [
+          { id: "baby", label: "寶寶期" }, { id: "kid", label: "幼兒期" },
+          { id: "young", label: "青年期" }, { id: "adult", label: "成年期" }
+        ];
+        pillGroup($("trkStages"), stages, state.stage, function (id) { state.stage = id; renderTracker(); });
+        var planet = PLANET_MAP[state.planet];
+        pillGroup($("trkRoutes"), planet.routes.map(function (r) { return { id: r.id, label: r.young, color: r.color }; }), state.route, function (id) {
+          state.route = id; renderTracker();
+        });
+        $("vSuns").textContent = state.suns;
+        $("vRice").textContent = state.rice;
+        $("vMist").textContent = state.mist;
+        var route = planet.routes.filter(function (r) { return r.id === state.route; })[0] || planet.routes[0];
+        var tier = tierIndex(state);
+        $("predictName").textContent = route.adults[tier];
+        var note = planet.name + "・" + route.young + " × " + TIERS[tier];
+        if (tier === 3) note += "。龍捲風已到 6 個，這隻救不回完美了，但不影響換代——把力氣留給下一代拚目標。";
+        else if (tier === 0) note += "。完美照顧達成，繼續保持零龍捲風到成年！";
+        else if (tier === 1 && state.mist === 0) note += "。還差太陽 " + Math.max(0, 5 - state.suns) + " 個、飯糰 " + Math.max(0, 5 - state.rice) + " 個就完美，青年期內補滿。";
+        else if (tier === 1 && state.mist === 1) note += "。已有 1 個龍捲風，完美無望，守住別再失誤。";
+        else if (tier === 2) note += "。守住別到 6 個，還能停在這一階。";
+        $("predictNote").textContent = note;
+      }
+
+      document.querySelectorAll("[data-step]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var parts = b.getAttribute("data-step").split(":");
+          var field = parts[0], delta = parseInt(parts[1], 10);
+          state[field] = Math.max(0, Math.min(20, state[field] + delta));
+          renderTracker();
+        });
+      });
+
+      function renderTasks() {
+        var list = $("taskList");
+        list.innerHTML = "";
+        var total = 0, doneTotal = 0;
+        TASKS.forEach(function (t) {
+          total += t.target;
+          var done = tasksDone[t.id] || 0;
+          doneTotal += done;
+          var b = el("button", "task" + (done >= t.target ? " done" : ""));
+          b.type = "button";
+          b.setAttribute("aria-pressed", done >= t.target ? "true" : "false");
+          var box = el("span", "box", "✓");
+          var mid = el("span");
+          mid.appendChild(el("span", "tt", t.label));
+          mid.appendChild(el("span", "hh", t.hint));
+          b.appendChild(box); b.appendChild(mid);
+          b.appendChild(el("span", "cnt", done + "/" + t.target + " 次"));
+          b.addEventListener("click", function () {
+            var cur = tasksDone[t.id] || 0;
+            tasksDone[t.id] = cur >= t.target ? 0 : cur + 1;
+            renderTasks();
+          });
+          list.appendChild(b);
+        });
+        $("taskCount").textContent = "・" + doneTotal + "/" + total + " 完成" + (doneTotal >= total ? " 🎉 今天全部完成，完美照顧的一天！" : "");
+      }
+
+      function renderEvo() {
+        pillGroup($("evoPlanets"), PLANETS.map(function (p) { return { id: p.id, label: p.emoji + " " + p.name, aria: "路線星球：" + p.name }; }), evoPlanetId, function (id) {
+          evoPlanetId = id; renderEvo();
+        });
+        var planet = PLANET_MAP[evoPlanetId];
+        $("evoPlanetInfo").textContent = planet.name + "・幼兒是" + planet.kid + "・" + planet.unlock;
+        var host = $("evoRoutes");
+        host.innerHTML = "";
+        planet.routes.forEach(function (r) {
+          var card = el("div", "route");
+          var fam = el("div", "fam", r.family + " → " + r.young);
+          fam.style.color = r.color;
+          card.appendChild(fam);
+          var adults = el("div", "adults");
+          r.adults.forEach(function (name, i) {
+            var b = el("button", "adult");
+            b.type = "button";
+            b.setAttribute("aria-pressed", state.goal === name ? "true" : "false");
+            b.appendChild(el("span", "nm", name));
+            b.appendChild(el("span", "tr", TIERS[i] + (i === 0 ? "・飯糰太陽各 ≥5" : "")));
+            b.addEventListener("click", function () { state.goal = name; renderEvo(); });
+            adults.appendChild(b);
+          });
+          card.appendChild(adults);
+          if (r.foods.length) {
+            var ul = el("ul", "foods");
+            r.foods.forEach(function (f) {
+              var li = el("li");
+              li.appendChild(el("b", null, f.name));
+              li.appendChild(el("span", "pts", "+" + f.points + " 點"));
+              li.appendChild(el("span", "src", f.source + (f.recipe ? "・配方 " + f.recipe + "・" + f.price + " G" : "")));
+              ul.appendChild(li);
+            });
+            card.appendChild(ul);
+          } else {
+            card.appendChild(el("p", "small dim", "沒有特定食物標記，或最多的標記數量並列時，就會進入這條路線（只餵顆粒飼料也會）。"));
+          }
+          host.appendChild(card);
+        });
+        renderGoal();
+      }
+
+      function renderGoal() {
+        var g = findGoal(state.goal);
+        if (!g) return;
+        $("goalName").textContent = state.goal;
+        var steps = $("goalSteps");
+        steps.innerHTML = "";
+        function li(html) { var n = document.createElement("li"); n.innerHTML = html; steps.appendChild(n); }
+        li("<b>寶寶期</b>：待在" + g.planet.name + "別換星球，每約 15 分鐘集 1 個場地標記，集滿 4 個看細胞畫面進化 → " + g.planet.kid + "。");
+        if (g.route.id === "d") {
+          li("<b>幼兒期</b>：不累積特定食物標記（只餵顆粒飼料，或各系平均餵）→ " + g.route.young + "。");
+        } else {
+          li("<b>幼兒期</b>：只累積「" + g.route.family + "」到 5 點 → " + g.route.young + "。最快是料理 +4 點（見上方清單），到細胞畫面確認這系標記最多，別讓其他系追平。");
+        }
+        if (g.tier === 0) li("<b>青年期</b>：完美照顧：0 龍捲風＋飯糰、太陽各補滿至少 5 次。數值歸零呼叫後 15 分鐘內處理。");
+        else if (g.tier === 1) li("<b>青年期</b>：龍捲風控制在 0–1 個（0 個但飯糰／太陽沒補滿 5 次也算這階）。");
+        else if (g.tier === 2) li("<b>青年期</b>：龍捲風 2–5 個：呼叫後放著超過 15 分鐘算 1 個，累積到這個範圍即可，別到 6 個。");
+        else li("<b>青年期</b>：龍捲風 6 個以上：放著不理累積即可，但生病還是要治療，別讓牠變成星星。");
+        li("<b>成年後</b>：到實驗室「幫助 → 蛋寶商談」換下一代，順便升星系等級。");
+        $("goalSpecial").textContent = g.planet.name + "特殊角色：" + g.planet.special;
+      }
+
+      renderTracker();
+      renderTasks();
+      renderEvo();
+    })();
+    </script>
+  </body>
+</html>
