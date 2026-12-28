@@ -248,6 +248,49 @@
       .foods .src { color: var(--dim); font-size: .85rem; }
       .goalbox { border: 2.5px solid var(--sun); border-radius: 22px; padding: 16px; margin-top: 14px; background: var(--surface); }
 
+      /* ---------- dex (圖鑑) ---------- */
+      .dex-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+      .dex-tools input {
+        flex: 1 1 200px; min-width: 0; border: 2px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--ink); padding: 8px 16px; font-size: 1rem; font-family: inherit;
+      }
+      .dex-count { font-weight: 900; font-size: .9rem; color: var(--dim); margin-top: 10px; }
+      .dex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      @media (min-width: 620px) { .dex-grid { grid-template-columns: repeat(5, 1fr); } }
+      .dex-item {
+        border: 2px solid var(--border); border-radius: 16px; background: var(--surface2);
+        color: var(--ink); padding: 10px 6px 8px; text-align: center; cursor: pointer; font-family: inherit;
+        display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 0;
+      }
+      .dex-item .ava {
+        width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+        font-family: "Baloo 2", "Noto Sans TC", sans-serif; font-weight: 800; font-size: 1.25rem;
+        color: #fff; border: 2px solid var(--border); line-height: 1;
+      }
+      .dex-item .nm { font-weight: 900; font-size: .92rem; line-height: 1.3; }
+      .dex-item .tag { font-size: .72rem; color: var(--dim); line-height: 1.3; }
+      .dex-item[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      .dex-item[aria-pressed="true"] .tag { color: var(--accent-ink); opacity: .85; }
+      .dex-detail {
+        margin-top: 14px; border: 2.5px dashed var(--accent); border-radius: 20px;
+        padding: 16px; background: var(--surface2); display: none;
+      }
+      .dex-detail.show { display: block; }
+      .dex-detail .dh { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      .dex-detail .ava {
+        width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none;
+        font-family: "Baloo 2", "Noto Sans TC", sans-serif; font-weight: 800; font-size: 1.6rem;
+        color: #fff; border: 2.5px solid var(--border); line-height: 1;
+      }
+      .dex-detail h3 { margin: 0; font-size: 1.3rem; }
+      .dex-detail .meta { font-size: .85rem; color: var(--dim); font-weight: 700; }
+      .dex-detail ol, .dex-detail ul { margin: 8px 0 0; padding-left: 22px; }
+      .dex-detail li { margin: 5px 0; }
+      .dex-detail .kv { display: grid; gap: 6px; margin-top: 10px; }
+      .dex-detail .kv div { background: var(--surface); border-radius: 12px; padding: 8px 12px; font-size: .93rem; }
+      .dex-empty { margin-top: 12px; color: var(--dim); font-size: .93rem; display: none; }
+      .dex-empty.show { display: block; }
+
       footer { margin-top: 30px; font-size: .82rem; color: var(--dim); line-height: 1.7; }
       footer a { color: var(--accent); }
       .warn { border-left: 5px solid var(--coral); background: var(--surface2); border-radius: 0 14px 14px 0; padding: 10px 14px; margin-top: 12px; font-size: .93rem; }
@@ -289,6 +332,8 @@
         <a href="#care">每日照顧</a>
         <a href="#schedule">作息時間</a>
         <a href="#evo">成長路線</a>
+        <a href="#dex-char">角色圖鑑</a>
+        <a href="#dex-food">食物圖鑑</a>
         <a href="#levels">星系等級</a>
         <a href="#next">下一代</a>
         <a href="#notes">注意事項</a>
@@ -462,6 +507,36 @@
           <p class="small dim" id="goalSpecial"></p>
           <p class="small dim">通用特殊成體：巨型寶寶吉＝寶寶期一直換星球、不集滿 4 個相同場地標記，孵出 4 小時後長成（不能用孵化換代）。用小白機特製食物飼養時可略過一般路線：選對星球，幼兒期和青年期各餵一次特製食物即可。</p>
         </div>
+      </section>
+
+      <!-- ================= DEX: CHARACTERS ================= -->
+      <section class="card" id="dex-char">
+        <h2>角色圖鑑 📖</h2>
+        <p class="small">霓虹機三顆星球的全部角色：寶寶、幼兒、青年、一般成體 48 隻，連線隱藏與小白機基因角色也都在。<b>點任一隻角色</b>，下方就會打開牠的養成方法——進化路線、幼兒期要湊的食物標記、青年到成年的照顧條件，一步步列給你。</p>
+        <div class="dex-tools">
+          <input id="charSearch" type="text" placeholder="搜尋角色，例如：銀河吉、貓貓吉、雪貂吉" autocomplete="off" aria-label="搜尋角色" />
+        </div>
+        <div class="pill-group" id="charPlanetFilter" role="group" aria-label="圖鑑星球篩選"></div>
+        <div class="pill-group" id="charStageFilter" role="group" aria-label="圖鑑階段篩選"></div>
+        <div class="dex-count" id="charCount"></div>
+        <div class="dex-detail" id="charDetail" aria-live="polite"></div>
+        <div class="dex-grid" id="charGrid"></div>
+        <p class="dex-empty" id="charEmpty">找不到符合的角色，換個關鍵字或篩選試試。</p>
+      </section>
+
+      <!-- ================= DEX: FOODS ================= -->
+      <section class="card" id="dex-food">
+        <h2>食物圖鑑 🍽️</h2>
+        <p class="small">霓虹機三顆星球共 30 種會累積食物標記的食物：尋蛋食材與商店料理都在這裡。<b>點任一種食物</b>，下方會顯示它的系別、點數、價格、配方與取得方式。規則先記好：幼兒期同一系累積 <b>5 點</b>得到 1 個標記，標記最多的那一系決定青年。</p>
+        <div class="dex-tools">
+          <input id="foodSearch" type="text" placeholder="搜尋食物，例如：仰望星空派、胡蘿蔔、飯糰" autocomplete="off" aria-label="搜尋食物" />
+        </div>
+        <div class="pill-group" id="foodPlanetFilter" role="group" aria-label="食物星球篩選"></div>
+        <div class="dex-count" id="foodCount"></div>
+        <div class="dex-detail" id="foodDetail" aria-live="polite"></div>
+        <div class="dex-grid" id="foodGrid"></div>
+        <p class="dex-empty" id="foodEmpty">找不到符合的食物，換個關鍵字或篩選試試。</p>
+        <p class="small dim" style="margin-top:12px;">顆粒飼料是基本食物，不累積任何食物標記（在塔麻星球會變成麥片）；只餵它、或各系標記並列最高時，會走「無主導標記」路線。小白機的特製食物不在此列：選對星球，幼兒期與青年期各餵一次，就能養出模擬角色。</p>
       </section>
 
       <!-- ================= LEVELS ================= -->
@@ -872,9 +947,256 @@
         $("goalSpecial").textContent = g.planet.name + "特殊角色：" + g.planet.special;
       }
 
+      /* ---------- dex (圖鑑) ---------- */
+      var STAGE_LABEL = { baby: "寶寶期", kid: "幼兒期", young: "青年期", adult: "成體", special: "特殊角色" };
+      var CHARACTERS = [];
+      CHARACTERS.push({ name: "寶寶吉", planet: "all", planetName: "三顆星球共通", stage: "baby", kind: "common" });
+      CHARACTERS.push({ name: "巨型寶寶吉", planet: "all", planetName: "三顆星球共通", stage: "special", kind: "giant" });
+      PLANETS.forEach(function (pl) {
+        CHARACTERS.push({ name: pl.kid, planet: pl.id, planetName: pl.name, stage: "kid", kind: "kid" });
+        pl.routes.forEach(function (r) {
+          CHARACTERS.push({ name: r.young, planet: pl.id, planetName: pl.name, stage: "young", kind: "young", route: r });
+          r.adults.forEach(function (nm, i) {
+            CHARACTERS.push({ name: nm, planet: pl.id, planetName: pl.name, stage: "adult", kind: "adult", route: r, tier: i });
+          });
+        });
+      });
+      CHARACTERS.push({ name: "機器兔吉", planet: "cosmic", planetName: "宇宙星球", stage: "special", kind: "hidden" });
+      var GENE = [
+        { name: "外星人吉", planet: "cosmic", young: "皮庫皮庫青年" },
+        { name: "外星怪吉", planet: "cosmic", young: "扭嚕扭嚕青年" },
+        { name: "羞獅吉", planet: "newtama", young: "陸地青年" },
+        { name: "寶石獸吉", planet: "newtama", young: "陸地青年" },
+        { name: "霸王龍吉", planet: "newtama", young: "陸地青年" },
+        { name: "考拉布吉", planet: "newtama", young: "陸地青年" },
+        { name: "貓鼬吉", planet: "newtama", young: "陸地青年" },
+        { name: "猩猩吉", planet: "newtama", young: "陸地青年" },
+        { name: "猛獁象吉", planet: "newtama", young: "陸地青年" },
+        { name: "雪人吉", planet: "newtama", young: "陸地青年" },
+        { name: "鴨嘴吉", planet: "newtama", young: "海洋青年" },
+        { name: "蛇頸龍吉", planet: "newtama", young: "海洋青年" },
+        { name: "菊石吉", planet: "newtama", young: "海洋青年" },
+        { name: "鳳凰吉", planet: "newtama", young: "天空青年" },
+        { name: "獅鷲吉", planet: "newtama", young: "天空青年" },
+        { name: "翼龍吉", planet: "newtama", young: "天空青年" },
+        { name: "九尾吉", planet: "newtama", young: "森林青年" },
+        { name: "麒麟吉", planet: "newtama", young: "森林青年" },
+        { name: "河童吉", planet: "newtama", young: "森林青年" },
+        { name: "便桶吉", planet: "tama", young: "呼哇呼哇青年" },
+        { name: "便便吉", planet: "tama", young: "呼哇呼哇青年" },
+        { name: "鯊鯊吉", planet: "tama", young: "呼哇呼哇青年" }
+      ];
+      GENE.forEach(function (g) {
+        CHARACTERS.push({ name: g.name, planet: g.planet, planetName: PLANET_MAP[g.planet].name, stage: "special", kind: "gene", young: g.young });
+      });
+
+      var FOODS = [];
+      PLANETS.forEach(function (pl) {
+        pl.routes.forEach(function (r) {
+          if (r.id === "d") return;
+          r.foods.forEach(function (f) {
+            FOODS.push({ name: f.name, points: f.points, source: f.source, recipe: f.recipe || null, price: f.price || null, planet: pl.id, planetName: pl.name, family: r.family, young: r.young, color: r.color });
+          });
+        });
+      });
+
+      function routeFoodTip(r) {
+        var cooks = r.foods.filter(function (f) { return !!f.recipe; });
+        var ings = r.foods.filter(function (f) { return !f.recipe; });
+        var parts = [];
+        cooks.forEach(function (c) {
+          var base = ings.filter(function (f) { return c.recipe.indexOf(f.name) === 0; })[0];
+          if (base) parts.push(c.name + "（+4）＋ " + base.name + "（+" + base.points + "）");
+        });
+        if (ings.length >= 2) parts.push(ings[0].name + " × 2（+" + (ings[0].points * 2) + "）＋ " + ings[1].name + "（+" + ings[1].points + "）");
+        return parts.join("；或 ");
+      }
+      function tierSteps(tier) {
+        if (tier === 0) return "青年期完美照顧：龍捲風 0 個，而且飯糰（飽食補滿）、太陽（心情補滿）各至少 5 次。數值歸零呼叫後 15 分鐘內處理就不會累積龍捲風。";
+        if (tier === 1) return "青年期龍捲風 0–1 個：有 1 個龍捲風，或 0 個但飯糰／太陽其中一項補滿不到 5 次，就落在這一階。";
+        if (tier === 2) return "青年期龍捲風 2–5 個：呼叫後放著超過 15 分鐘算 1 個，累積到 2–5 個即可，守住別到 6 個。";
+        return "青年期龍捲風 6 個以上：放著不理累積即可，但生病還是要治療，別讓牠變成星星。";
+      }
+
+      var charFilter = { planet: "all", stage: "all", q: "", selected: null };
+      var foodFilter = { planet: "all", q: "", selected: null };
+
+      function dexHead(host, avaText, color, title, meta) {
+        host.innerHTML = "";
+        var dh = el("div", "dh");
+        var av = el("div", "ava", avaText); av.style.background = color;
+        var tt = el("div");
+        tt.appendChild(el("h3", null, title));
+        tt.appendChild(el("div", "meta", meta));
+        dh.appendChild(av); dh.appendChild(tt);
+        host.appendChild(dh);
+      }
+      function dexSteps(host, items) {
+        var ol = el("ol");
+        items.forEach(function (s) { ol.appendChild(el("li", null, s)); });
+        host.appendChild(ol);
+      }
+      function dexKV(host, pairs) {
+        var kv = el("div", "kv");
+        pairs.forEach(function (p) {
+          var d = el("div");
+          var b = el("b", null, p[0] + "："); d.appendChild(b);
+          d.appendChild(document.createTextNode(p[1]));
+          kv.appendChild(d);
+        });
+        host.appendChild(kv);
+      }
+
+      function showCharDetail(c) {
+        charFilter.selected = c.name;
+        var host = $("charDetail");
+        var pl = c.planet !== "all" ? PLANET_MAP[c.planet] : null;
+        var color = c.route ? c.route.color : (pl ? "#6c3ce9" : "#221a4e");
+        dexHead(host, c.name.charAt(0), color, c.name, c.planetName + "・" + STAGE_LABEL[c.stage] + (c.route ? "・" + c.route.family : ""));
+        if (c.kind === "common") {
+          dexSteps(host, [
+            "三顆星球共同的起點：蛋孵出來就是寶寶吉，先餵奶、陪玩，有便便回場地清理。",
+            "約 10 分鐘出現生病提示：轉到細胞畫面按任一鍵清細菌；約 30–35 分鐘會短暫午睡。",
+            "留在同一顆星球，每約 15 分鐘集 1 個該星球的場地標記；集滿 4 個出現成長呼叫，去細胞畫面吸收標記，就進化成該星球的幼兒（宇宙崽／新拓麻崽／阿圓吉）。",
+            "呼叫後約 15 分鐘內要回應；前兩次逾時標記會清掉重集，第三次集滿會直接進化。"
+          ]);
+        } else if (c.kind === "giant") {
+          dexSteps(host, [
+            "寶寶期一直換星球、不要集滿 4 個相同場地標記，讓標記分散。",
+            "孵出滿 4 小時後，若第三次成長呼叫還沒出現、當下也未集滿 4 個相同標記，寶寶吉就會長成巨型寶寶吉。",
+            "注意：巨型寶寶吉不能用「孵化」換代，之後換代要到蛋寶商談選「獲取蛋寶」領新蛋。"
+          ]);
+        } else if (c.kind === "kid") {
+          dexSteps(host, [
+            "寶寶期全程留在" + pl.name + "（" + pl.unlock + "），集滿 4 個相同場地標記，出現成長呼叫後去細胞畫面吸收標記。",
+            "進化成" + c.name + "後進入幼兒期：這時餵的食物開始累積食物標記，決定會變成哪一隻青年。",
+            "先決定目標成體，只累積同一系到 5 點；各系並列最高或沒累積標記，會走無主導標記路線。"
+          ]);
+        } else if (c.kind === "young") {
+          var steps = ["寶寶期留在" + pl.name + "集滿 4 個場地標記 → " + pl.kid + "。"];
+          if (c.route.id === "d") {
+            steps.push("幼兒期不要累積特定食物標記：只餵顆粒飼料，或各系平均餵、讓標記並列最高 → " + c.name + "。");
+          } else {
+            steps.push("幼兒期只累積「" + c.route.family + "」到 5 點 → " + c.name + "。湊法：" + routeFoodTip(c.route) + "。到細胞畫面確認這系標記最多，別讓其他系追平。");
+          }
+          steps.push("青年期再看照顧條件分化成 4 隻成體：" + c.route.adults.join("、") + "（由完美照顧到失誤 6 次以上依序對應）。");
+          dexSteps(host, steps);
+        } else if (c.kind === "adult") {
+          var steps2 = ["寶寶期留在" + pl.name + "集滿 4 個場地標記 → " + pl.kid + "。"];
+          if (c.route.id === "d") {
+            steps2.push("幼兒期不累積特定食物標記（只餵顆粒飼料，或各系並列最高）→ " + c.route.young + "。");
+          } else {
+            steps2.push("幼兒期只累積「" + c.route.family + "」到 5 點 → " + c.route.young + "。湊法：" + routeFoodTip(c.route) + "。");
+          }
+          steps2.push(tierSteps(c.tier));
+          steps2.push("成年後到實驗室「幫助 → 蛋寶商談」換下一代，順便升星系等級。");
+          dexSteps(host, steps2);
+        } else if (c.kind === "hidden") {
+          dexSteps(host, [
+            "機器兔吉是宇宙星球的連線隱藏角色，限定霓虹機。",
+            "先養出任一隻有標記的青年：皮庫皮庫青年、扭嚕扭嚕青年或庫魯庫魯青年。",
+            "在青年期內，分別與另外兩種不同機型的樂園機連線玩耍（共 2 次、對象機型要不同），就會進化成機器兔吉。"
+          ]);
+        } else if (c.kind === "gene") {
+          dexSteps(host, [
+            c.name + "是基因角色，需要 My LAB 小白機：在小白機研究室模擬出對應外觀，取得特製食物。",
+            "把特製食物傳到霓虹機，在" + c.planetName + "飼養，對應青年是「" + c.young + "」。",
+            "幼兒期與青年期各餵一次這份特製食物，就能養出" + c.name + "，不用另外湊食物標記或照顧條件；忘記條件時看霓虹機「通訊 → 特製食物 → 養育方法」。"
+          ]);
+        }
+        host.classList.add("show");
+        renderCharGrid();
+      }
+
+      function showFoodDetail(f) {
+        foodFilter.selected = f.name;
+        var host = $("foodDetail");
+        dexHead(host, f.name.charAt(0), f.color, f.name, f.planetName + "・" + f.family + "・+" + f.points + " 點");
+        var pairs = [
+          ["所屬星球", f.planetName + "（幼兒：" + PLANET_MAP[f.planet].kid + "）"],
+          ["系別", f.family + "——累積 5 點得到 1 個標記，變成" + f.young],
+          ["點數", "餵一份 +" + f.points + " 點（同一系累積計算）"],
+          ["取得方式", f.source]
+        ];
+        if (f.recipe) pairs.push(["配方", f.recipe + "（到商店請廚師做，完成後直接吃掉）"], ["價格", "商店原價 " + f.price + " G；每月 5／15／25 日食品五折"]);
+        else pairs.push(["價格", "尋蛋取得，不用花 G；每隻每天可玩 1 次找蛋遊戲（19:00 前）"]);
+        var route = PLANET_MAP[f.planet].routes.filter(function (r) { return r.family === f.family; })[0];
+        if (route) pairs.push(["湊 5 點最快", routeFoodTip(route)]);
+        pairs.push(["這系的成體", route ? route.adults.join("、") + "（青年期照顧條件由完美到失誤 6 次以上依序對應）" : ""]);
+        dexKV(host, pairs);
+        host.classList.add("show");
+        renderFoodGrid();
+      }
+
+      function renderCharGrid() {
+        pillGroup($("charPlanetFilter"),
+          [{ id: "all", label: "全部星球" }].concat(PLANETS.map(function (p) { return { id: p.id, label: p.emoji + " " + p.name }; })).concat([{ id: "common", label: "共通" }]),
+          charFilter.planet === "all" ? "all" : charFilter.planet,
+          function (id) { charFilter.planet = id === "all" ? "all" : id; renderCharGrid(); });
+        pillGroup($("charStageFilter"),
+          [{ id: "all", label: "全部階段" }, { id: "baby", label: "寶寶" }, { id: "kid", label: "幼兒" }, { id: "young", label: "青年" }, { id: "adult", label: "成體" }, { id: "special", label: "特殊・隱藏・基因" }],
+          charFilter.stage,
+          function (id) { charFilter.stage = id; renderCharGrid(); });
+        var grid = $("charGrid");
+        grid.innerHTML = "";
+        var shown = 0;
+        CHARACTERS.forEach(function (c) {
+          if (charFilter.planet === "common" && c.planet !== "all") return;
+          if (charFilter.planet !== "all" && charFilter.planet !== "common" && c.planet !== charFilter.planet && c.planet !== "all") return;
+          if (charFilter.stage !== "all" && c.stage !== charFilter.stage) return;
+          if (charFilter.q && c.name.indexOf(charFilter.q) < 0) return;
+          shown++;
+          var color = c.route ? c.route.color : "#6c3ce9";
+          var b = el("button", "dex-item");
+          b.type = "button";
+          b.setAttribute("aria-pressed", charFilter.selected === c.name ? "true" : "false");
+          var av = el("span", "ava", c.name.charAt(0)); av.style.background = color;
+          b.appendChild(av);
+          b.appendChild(el("span", "nm", c.name));
+          b.appendChild(el("span", "tag", (c.planet === "all" ? "共通" : c.planetName.replace("星球", "")) + "・" + STAGE_LABEL[c.stage]));
+          b.addEventListener("click", function () { showCharDetail(c); $("charDetail").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+          grid.appendChild(b);
+        });
+        $("charCount").textContent = "共 " + CHARACTERS.length + " 隻角色・目前顯示 " + shown + " 隻（點角色看養成方法）";
+        $("charEmpty").classList.toggle("show", shown === 0);
+      }
+
+      function renderFoodGrid() {
+        pillGroup($("foodPlanetFilter"),
+          [{ id: "all", label: "全部星球" }].concat(PLANETS.map(function (p) { return { id: p.id, label: p.emoji + " " + p.name }; })),
+          foodFilter.planet,
+          function (id) { foodFilter.planet = id; renderFoodGrid(); });
+        var grid = $("foodGrid");
+        grid.innerHTML = "";
+        var shown = 0;
+        FOODS.forEach(function (f) {
+          if (foodFilter.planet !== "all" && f.planet !== foodFilter.planet) return;
+          if (foodFilter.q && f.name.indexOf(foodFilter.q) < 0) return;
+          shown++;
+          var b = el("button", "dex-item");
+          b.type = "button";
+          b.setAttribute("aria-pressed", foodFilter.selected === f.name ? "true" : "false");
+          var av = el("span", "ava", f.name.charAt(0)); av.style.background = f.color;
+          b.appendChild(av);
+          b.appendChild(el("span", "nm", f.name));
+          b.appendChild(el("span", "tag", f.family + "・+" + f.points + " 點" + (f.price ? "・" + f.price + " G" : "・尋蛋")));
+          b.addEventListener("click", function () { showFoodDetail(f); $("foodDetail").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+          grid.appendChild(b);
+        });
+        $("foodCount").textContent = "共 " + FOODS.length + " 種食物・目前顯示 " + shown + " 種（點食物看系別、點數、價格與取得方式）";
+        $("foodEmpty").classList.toggle("show", shown === 0);
+      }
+
+      $("charSearch").addEventListener("input", function () { charFilter.q = this.value.trim(); renderCharGrid(); });
+      $("foodSearch").addEventListener("input", function () { foodFilter.q = this.value.trim(); renderFoodGrid(); });
+
       renderTracker();
       renderTasks();
       renderEvo();
+      renderCharGrid();
+      renderFoodGrid();
+      showCharDetail(CHARACTERS.filter(function (c) { return c.name === "銀河吉"; })[0]);
+      showFoodDetail(FOODS.filter(function (f) { return f.name === "仰望星空派"; })[0]);
     })();
     </script>
   </body>
